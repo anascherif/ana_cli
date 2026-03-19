@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ana"
+version = "0.1.0"
+description = "AI CLI for answers, comparisons, and study — LangGraph + Gemini"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer[all]>=0.12",
+    "langgraph>=0.2",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-core>=0.2",
+    "langchain-google-genai>=1.0",
+    "langchain-openai>=0.1.16",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "tavily-python>=0.3",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ana = "ana.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ana"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
